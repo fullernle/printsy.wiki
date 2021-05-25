@@ -1,6 +1,3 @@
-[](https://github.com/lefuller/printsy/wiki/schema#schema)Schema
-=======================================================================================================
-
 [](https://github.com/lefuller/printsy/wiki/schema#users)`users`
 -------------------------------------------------------------------
 
