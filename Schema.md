@@ -21,7 +21,7 @@
 | column name | data type | details |
 | :-- | :-- | :-- |
 | `id` | integer | not null, primary key |
-| `product_name` | string | not null, indexed |
+| `name` | string | not null, indexed |
 | `description` | string | not null |
 | `price` | integer | not null, indexed |
 | `category_id` | integer | not null, unique, indexed, foreign key |
