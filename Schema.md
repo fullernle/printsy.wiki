@@ -34,7 +34,7 @@
 -   index on: `price`
 -   index on: `product_name`
 
-[](https://github.com/lefuller/printsy/wiki/schema#cart) `cart`
+[](https://github.com/lefuller/printsy/wiki/schema#carts) `carts`
 ----------------------------------------------------------------------
 
 | column name | data type | details |
