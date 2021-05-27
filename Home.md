@@ -10,4 +10,4 @@ Printsy is an etsy clone that specializes in 3d printed items!
 * [Schema](https://github.com/lefuller/printsy/wiki/Schema)
 * [Sample State](https://github.com/lefuller/printsy/wiki/Sample-State)
 * Frontend routes and components
-* Backend routes
+* [Backend Routes](https://github.com/lefuller/printsy/wiki/Backend-Routes)
