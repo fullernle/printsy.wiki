@@ -36,19 +36,26 @@
         reviews: [2, 3, 6]
       }
     },
+   
+    carts: {
+      1: {
+        id: 1, 
+        user_id: 1
+      }
+    },
 
     cartItems: {
       1: {
         id: 1,
         quantity: 2,
         product_id: 2,
-        user_id: 1, 
+        cart_id: 1
       },
       2: {
         id: 3,
         quantity: 1,
         product_id: 1,
-        user_id: 1, 
+        cart_id: 1
       }
     },
 
