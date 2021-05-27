@@ -34,6 +34,17 @@
 -   index on: `price`
 -   index on: `product_name`
 
+[](https://github.com/lefuller/printsy/wiki/schema#cart) `cart`
+----------------------------------------------------------------------
+
+| column name | data type | details |
+| :-- | :-- | :-- |
+| `id` | integer | not null, primary key |
+| `user_id` | integer | not null, indexed, foreign key |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+-   index on: `user_id`
 
 [](https://github.com/lefuller/printsy/wiki/schema#cart_items) `cart_items`
 ----------------------------------------------------------------------
@@ -43,11 +54,13 @@
 | `id` | integer | not null, primary key |
 | `quantity` | integer | not null |
 | `user_id` | integer | not null, indexed, foreign key |
+| `cart_id` | integer | not null, indexed, foreign key|
 | `product_id` | integer | not null, indexed, foreign key |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
 -   index on: `user_id`
+-   index on: `cart_id`
 -   index on: `product_id`
 
 
