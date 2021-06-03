@@ -2,7 +2,7 @@
 
 Printsy is an etsy clone that specializes in 3d printed items!
 
-[Placeholder for live link](https://github.com/lefuller/printsy/wiki)
+[Live site!](https://printsy.herokuapp.com/)
 
 ***
 
