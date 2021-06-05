@@ -35,7 +35,7 @@
 -   index on: `category_id, unique: true`
 -   index on: `price`
 -   index on: `product_name`
--   `has_many` `categories` association
+-   `has_many` `categories` association though `product_categories`
 -   `belongs_to` `cart` association
 
 [](https://github.com/lefuller/printsy/wiki/schema#carts) `carts`
@@ -98,4 +98,20 @@
 | `updated_at` | datetime | not null |
 
 -   index on: `name, unique: true`
+-   `belongs_to` `product_categories` association
+
+[](https://github.com/lefuller/printsy/wiki/schema#product_categories) `product_categories`
+----------------------------------------------------------------------
+
+| Column | Data Type | Details |
+| :-- | :-- | :-- |
+| `id` | integer | not null, primary key |
+| `product_id` | integer | not null, index, unique |
+| `category_id` | integer | not null, index |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+-   index on: `product_id, unique: true`
+-   index on: `category_id`
 -   `belongs_to` `product` association
+-   `has_many` `categories` association
