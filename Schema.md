@@ -16,6 +16,8 @@
 -   index on: `session_token, unique: true`
 -   `has_one` `cart` association 
 -   `has_many` `reviews` association
+-   `has_many` `products_in_cart` association
+-   `has_many` `listings` association
 
 [](https://github.com/lefuller/printsy/wiki/schema#products) `products`
 ----------------------------------------------------------------------
@@ -26,17 +28,16 @@
 | `name` | string | not null, indexed |
 | `description` | string | not null |
 | `price` | integer | not null, indexed |
-| `product_category_id` | integer | not null, unique, indexed, foreign key |
-| `seller_id` | integer | not null, unique, indexed, foreign key |
+| `seller_id` | integer | not null, indexed, foreign key |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
--   index on: `seller_id, unique: true`
--   index on: `product_category_id, unique: true`
+-   index on: `seller_id`
 -   index on: `price`
 -   index on: `product_name`
--   `has_many` `categories` association though `product_categories`
--   `belongs_to` `cart` association
+-   `belongs_to` `seller` association
+-   `has_many` `categories` association
+-   `has_many` `cart_items` association
 
 [](https://github.com/lefuller/printsy/wiki/schema#carts) `carts`
 ----------------------------------------------------------------------
@@ -51,6 +52,7 @@
 -   index on: `user_id`
 -   `belongs_to` `user` association
 -   `has_many` `cart_items` association
+-   `has_many` `products` association
 
 [](https://github.com/lefuller/printsy/wiki/schema#cart_items) `cart_items`
 ----------------------------------------------------------------------
@@ -68,6 +70,7 @@
 -   index on: `cart_id`
 -   index on: `product_id`
 -   `belongs_to` `cart` association
+-   `belongs_to` `product` association
 
 
 [](https://github.com/lefuller/printsy/wiki/schema#reviews) `reviews`
@@ -86,6 +89,7 @@
 -   index on: `reviewer_id, unique: true`
 -   index on: `rating`
 -   `belongs_to` `user` association
+-   `belongs_to` `product` association
 
 [](https://github.com/lefuller/printsy/wiki/schema#categories) `categories`
 ----------------------------------------------------------------------
@@ -93,25 +97,23 @@
 | Column | Data Type | Details |
 | :-- | :-- | :-- |
 | `id` | integer | not null, primary key |
-| `name` | string | not null, index, unique |
+| `product_id` | integer | not null, index  |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
--   index on: `name, unique: true`
--   `belongs_to` `product_categories` association
+-   index on: `product_id`
+-  `has_many` `category_items` association
+-  `belongs_to` `product` association
 
-[](https://github.com/lefuller/printsy/wiki/schema#product_categories) `product_categories`
+[](https://github.com/lefuller/printsy/wiki/schema#product_categories) `category_items`
 ----------------------------------------------------------------------
 
 | Column | Data Type | Details |
 | :-- | :-- | :-- |
 | `id` | integer | not null, primary key |
-| `product_id` | integer | not null, index, unique |
 | `category_id` | integer | not null, index |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
--   index on: `product_id, unique: true`
 -   index on: `category_id`
--   `belongs_to` `product` association
--   `has_many` `categories` association
+-   `belongs_to` `category` association
