@@ -112,7 +112,7 @@
 | :-- | :-- | :-- |
 | `id` | integer | not null, primary key |
 | `name` | string | not null, index |
-| `product_category_id` | integer | not null, index |
+| `product_category_id` | integer | index |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
