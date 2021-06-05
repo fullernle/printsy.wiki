@@ -91,7 +91,7 @@
 -   `belongs_to` `user` association
 -   `belongs_to` `product` association
 
-[](https://github.com/lefuller/printsy/wiki/schema#categories) `categories`
+[](https://github.com/lefuller/printsy/wiki/schema#categories) `product_categories`
 ----------------------------------------------------------------------
 
 | Column | Data Type | Details |
@@ -102,18 +102,20 @@
 | `updated_at` | datetime | not null |
 
 -   index on: `product_id`
--  `has_many` `category_items` association
+-  `has_many` `categories` association
 -  `belongs_to` `product` association
 
-[](https://github.com/lefuller/printsy/wiki/schema#product_categories) `category_items`
+[](https://github.com/lefuller/printsy/wiki/schema#product_categories) `category`
 ----------------------------------------------------------------------
 
 | Column | Data Type | Details |
 | :-- | :-- | :-- |
 | `id` | integer | not null, primary key |
+| `name` | string | not null, index |
 | `category_id` | integer | not null, index |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
 -   index on: `category_id`
+-   index on: `name`
 -   `belongs_to` `category` association
