@@ -26,13 +26,13 @@
 | `name` | string | not null, indexed |
 | `description` | string | not null |
 | `price` | integer | not null, indexed |
-| `category_id` | integer | not null, unique, indexed, foreign key |
+| `product_category_id` | integer | not null, unique, indexed, foreign key |
 | `seller_id` | integer | not null, unique, indexed, foreign key |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
 -   index on: `seller_id, unique: true`
--   index on: `category_id, unique: true`
+-   index on: `product_category_id, unique: true`
 -   index on: `price`
 -   index on: `product_name`
 -   `has_many` `categories` association though `product_categories`
