@@ -102,7 +102,7 @@
 | `updated_at` | datetime | not null |
 
 -   index on: `product_id`
--  `belongs_to` `categories` association
+-  `belongs_to` `category` association
 -  `belongs_to` `product` association
 
 [](https://github.com/lefuller/printsy/wiki/schema#product_categories) `category`
@@ -118,4 +118,4 @@
 
 -   index on: `category_id`
 -   index on: `name`
--   `has_many` `product_category` association
+-   `has_many` `product_categories` association
