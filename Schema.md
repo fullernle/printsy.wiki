@@ -112,10 +112,10 @@
 | :-- | :-- | :-- |
 | `id` | integer | not null, primary key |
 | `name` | string | not null, index |
-| `category_id` | integer | not null, index |
+| `product_category_id` | integer | not null, index |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
 -   index on: `category_id`
 -   index on: `name`
--   `belongs_to` `category` association
+-   `belongs_to` `product_category` association
